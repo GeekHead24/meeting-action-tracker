@@ -1,36 +1,151 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Meeting Action Items Tracker
 
-## Getting Started
+An AI-powered web application that extracts, manages, and tracks action items from meeting transcripts.
 
-First, run the development server:
+This project was built as part of a backend engineering assignment and demonstrates **LLM integration, database persistence, and full CRUD functionality** in a production-ready web app.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+---
+
+##  Features
+
+- Paste a **meeting transcript** and automatically extract:
+  - Task description
+  - Owner
+  - Due date
+- **Mark tasks as done**
+- **Delete action items**
+- Persistent storage using **Supabase Postgres**
+- View **last 5 processed transcripts**
+- **System status page** showing:
+  - Backend health
+  - Database connectivity
+  - LLM configuration
+- Fully deployable **live web application**
+
+---
+
+##  AI Integration
+
+The app uses **OpenAI GPT-4o-mini** to:
+
+- Understand natural language meeting transcripts  
+- Identify structured action items  
+- Return strict JSON for reliable backend processing  
+
+This demonstrates a practical **LLM → structured data → database workflow**.
+
+---
+
+##  Tech Stack
+
+**Frontend**
+- Next.js 16 (App Router)
+- React
+- Tailwind CSS
+
+**Backend**
+- Next.js API Routes (Node.js runtime)
+- RESTful endpoints for extraction & CRUD
+
+**Database**
+- Supabase Postgres
+- Row Level Security (RLS) with policies
+
+**AI**
+- OpenAI API (`gpt-4o-mini`)
+
+**Deployment**
+- Vercel (production hosting)
+
+---
+
+##  Project Structure
+
+```
+src/
+  app/
+    api/
+      extract/        # LLM extraction endpoint
+      items/[id]/     # PATCH (mark done) & DELETE
+      history/        # Last 5 transcripts
+    status/           # System health page
+    page.tsx          # Main UI
+  lib/
+    supabase.ts       # Supabase client
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+##  Environment Variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Create a `.env.local` file using:
 
-## Learn More
+```
+OPENAI_API_KEY=
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
+```
 
-To learn more about Next.js, take a look at the following resources:
+Never commit real secrets.  
+Use `.env.example` for reference.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## ▶ Running Locally
 
-## Deploy on Vercel
+```bash
+npm install
+npm run dev
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Open in browser:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+http://localhost:3000
+```
+
+---
+
+##  Functional Testing Checklist
+
+- Extract action items from transcript  
+- Rows saved in **Supabase → action_items**  
+- **Done** updates `done = true` in DB  
+- **Delete** removes row from DB  
+- **History** shows last 5 transcripts  
+- **/status** page shows healthy system  
+
+---
+
+##  Live Deployment
+
+Deployed on **Vercel**:
+
+```
+
+---
+
+##  Engineering Highlights
+
+- Reliable **LLM JSON extraction pipeline**
+- Proper **error handling & validation**
+- Secure **environment variable usage**
+- Database-level **RLS policy management**
+- Clean **separation of frontend, API, and data layers**
+
+---
+
+##  Author
+
+**Palak**
+
+Backend-focused developer skilled in:
+
+- Node.js / Next.js
+- REST APIs & databases
+- AI/LLM integrations
+- Production deployments
+
+---
+
+
